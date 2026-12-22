@@ -59,10 +59,11 @@ h1{font-size:28px;margin:0 0 8px;font-weight:600}
 <section class="card"><div class="meta">Brazil · BRL</div><h2>Pix</h2><p>Instant bank payment. Shoppers scan a QR code or paste the Pix code in their bank app.</p><div class="btns"><a class="btn" href="43-Pix-redirect-flow.html" target="_blank" rel="noopener">Redirect flow<span>Open prototype →</span></a><a class="btn" href="44-Pix-scan-code-flow.html" target="_blank" rel="noopener">Scan code flow<span>Open prototype →</span></a></div></section>
 </div></div>
 <div id="recurring" role="tabpanel" hidden>
-<p class="lead" style="margin-bottom:24px">Shoppers approve once and are then charged automatically. Pick a payment method and click through the flow on a phone-sized window. More recurring flows will be added here.</p>
+<p class="lead" style="margin-bottom:24px">Shoppers approve once and are then charged automatically. Pick a payment method and click through the flow on a phone-sized window.</p>
 <div class="grid">
 <section class="card"><div class="meta">Portugal · EUR</div><h2>MB WAY</h2><p>Shoppers approve a monthly subscription once in the MB WAY app. After that, every payment is taken automatically.</p><div class="btns"><a class="btn" href="R01-MB-WAY-recurring-flow.html" target="_blank" rel="noopener">Subscription flow<span>Open prototype →</span></a></div></section>
-</div></div>
+</div>
+<p style="margin:24px 0 0;padding:14px 18px;background:#ece6f7;border-left:4px solid #281932;border-radius:8px;color:#281932;font-size:16px;font-weight:600">More payment methods with recurring flows are on their way. We're building them now.</p></div>
 <p class="note">All prototypes use demo data. QR codes are illustrative and can't be scanned. You'll need an internet connection to load the prototype scripts.</p></main>
 <script>
 (function(){var t=document.querySelectorAll('.tab');function show(n){for(var i=0;i<t.length;i++){var on=t[i].getAttribute('data-t')===n;t[i].setAttribute('aria-selected',on);document.getElementById(t[i].getAttribute('data-t')).hidden=!on}try{history.replaceState(null,'',n==='recurring'?'#recurring':location.pathname+location.search)}catch(e){}}
