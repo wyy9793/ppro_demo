@@ -70,4 +70,22 @@ for(var i=0;i<t.length;i++)t[i].addEventListener('click',function(){show(this.ge
 window.addEventListener('hashchange',function(){show(location.hash==='#recurring'?'recurring':'onetime')});
 if(location.hash==='#recurring')show('recurring')})();
 </script>
+<script>
+/* Hidden shortcut: press and hold the PPRO logo for 3 seconds to reveal an internal tab. It is created on the fly, so a refresh or closing the page removes it. */
+(function(){var l=document.querySelector('.logo'),h=null;if(!l)return;l.style.cssText+=';-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation';
+var ID='internal';
+function sync(n){var nt=document.querySelector('p.note');if(nt)nt.style.display=n===ID?'none':'';var ts=document.querySelectorAll('.tab');for(var i=0;i<ts.length;i++){var k=ts[i].getAttribute('data-t'),on=k===n;ts[i].setAttribute('aria-selected',on);var p=document.getElementById(k);if(p)p.hidden=!on}}
+function reveal(){var tab=document.getElementById('tab-'+ID);if(!tab){
+tab=document.createElement('button');tab.className='tab';tab.setAttribute('role','tab');tab.id='tab-'+ID;tab.setAttribute('data-t',ID);tab.textContent='Internal real mobile flow';
+document.querySelector('.tabs').appendChild(tab);
+var pn=document.createElement('div');pn.id=ID;pn.setAttribute('role','tabpanel');pn.hidden=true;
+pn.innerHTML='<p class="lead" style="margin-bottom:24px">Internal only. These flows use a real QR code: scan it with your phone and approve there, and the computer moves on by itself. Open the prototype on a computer, then scan with a phone.</p><div class="grid"><section class="card"><div class="meta">Sweden · SEK</div><h2>Swish</h2><p>Redirect flow with a live QR code. Scan it with your phone camera, then approve or decline on the phone.</p><div class="btns"><a class="btn" href="17-new-Swish-redirect-flow.html" target="_blank" rel="noopener">Redirect flow (live QR)<span>Open prototype \u2192</span></a></div></section></div>';
+var host=document.getElementById('recurring').parentNode;host.appendChild(pn);
+tab.addEventListener('click',function(){sync(ID);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+var ts=document.querySelectorAll('.tab');for(var i=0;i<ts.length;i++)if(ts[i]!==tab)ts[i].addEventListener('click',function(){sync(this.getAttribute('data-t'))})}
+sync(ID);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function start(){clear();h=setTimeout(function(){h=null;reveal()},3000)}function clear(){if(h){clearTimeout(h);h=null}}
+l.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(function(e){l.addEventListener(e,clear)});
+l.addEventListener('contextmenu',function(e){e.preventDefault()})})();
+</script>
 </body></html>
