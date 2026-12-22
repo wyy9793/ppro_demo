@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swish approval (prototype phone screen)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f2f6;color:#281932;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(180deg,#9ccb3c,#4ba24a);color:#fff;padding:28px 20px 40px;text-align:center}
+header b{font-size:22px;letter-spacing:.2px}header span{display:block;margin-top:4px;font-size:13px;opacity:.9}
+main{flex:1;padding:0 16px 24px;max-width:480px;width:100%;margin:-24px auto 0}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(40,25,50,.1);text-align:center}
+.lbl{font-size:14px;color:#44375b}.amt{font-size:40px;font-weight:600;margin:6px 0 4px}.to{font-size:16px}
+button{width:100%;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:600;margin-top:12px;cursor:pointer}
+#ok{background:#281932;color:#fff}#no{background:#fff;color:#281932;border:2px solid #281932}
+button:disabled{opacity:.5}
+.msg{margin-top:16px;font-size:15px}.note{margin-top:20px;font-size:12px;color:#6b5d7a;text-align:center}
+.done{font-size:56px;line-height:1}
+</style></head><body>
+<header><b>Swish</b><span>Prototype phone screen</span></header>
+<main>
+<div class="card" id="ask">
+<div class="lbl">Payment request</div>
+<div class="amt" id="amt">590,00 kr</div>
+<div class="to">to Demo store</div>
+<button id="ok">Approve payment</button>
+<button id="no">Decline</button>
+<div class="msg" id="st"></div>
+</div>
+<div class="card" id="fin" hidden>
+<div class="done" id="ic"></div>
+<div class="amt" style="font-size:24px" id="ft"></div>
+<div class="msg" id="fm"></div>
+</div>
+<div class="note">Demo only. This screen stands in for the Swish app. No real payment is made.</div>
+</main>
+<script>
+(function(){
+var RELAY='https://ntfy.sh';
+var q=new URLSearchParams(location.search);
+var t=q.get('t')||'',a=q.get('a')||'';
+var valid=/^[a-z0-9]{8,32}$/.test(t);
+if(a)document.getElementById('amt').textContent=a.slice(0,20);
+var st=document.getElementById('st');
+function send(m){return fetch(RELAY+'/'+t,{method:'POST',body:m});}
+if(!valid){st.textContent='This link is missing its session code. Scan the QR code on the checkout page again.';
+document.getElementById('ok').disabled=true;document.getElementById('no').disabled=true;}
+else{send('scanned').then(function(){st.textContent='Connected to the checkout on your computer.';}).catch(function(){st.textContent='Could not reach the checkout. Check your connection.';});}
+function finish(ok){
+document.getElementById('ask').hidden=true;document.getElementById('fin').hidden=false;
+document.getElementById('ic').textContent=ok?'\u2713':'\u2715';
+document.getElementById('ft').textContent=ok?'Payment approved':'Payment declined';
+document.getElementById('fm').textContent='Go back to your computer to carry on.';}
+function act(m,ok){var b1=document.getElementById('ok'),b2=document.getElementById('no');b1.disabled=b2.disabled=true;
+send(m).then(function(){finish(ok);}).catch(function(){b1.disabled=b2.disabled=false;st.textContent='Could not send. Try again.';});}
+document.getElementById('ok').onclick=function(){act('approved',true);};
+document.getElementById('no').onclick=function(){act('declined',false);};
+})();
+</script></body></html>
