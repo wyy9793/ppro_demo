@@ -33,23 +33,26 @@ button:disabled{opacity:.5}
 </main>
 <script>
 (function(){
-var RELAY='https://ntfy.sh';
+var RELAY='https://ppro-demo-relay.447017223.workers.dev';
 var q=new URLSearchParams(location.search);
 var t=q.get('t')||'',a=q.get('a')||'';
 var valid=/^[a-z0-9]{8,32}$/.test(t);
 if(a)document.getElementById('amt').textContent=a.slice(0,20);
 var st=document.getElementById('st');
-function send(m){return fetch(RELAY+'/'+t,{method:'POST',body:m});}
+function send(m){
+var u=RELAY+'/s/'+t;
+return fetch(u,{method:'POST',body:m}).then(function(r){if(!r.ok)throw new Error('relay answered '+r.status);return r;})
+.catch(function(e1){return fetch(u,{method:'POST',body:m,mode:'no-cors'}).catch(function(e2){throw new Error((e1&&e1.message||e1)+' / '+(e2&&e2.message||e2));});});}
 if(!valid){st.textContent='This link is missing its session code. Scan the QR code on the checkout page again.';
 document.getElementById('ok').disabled=true;document.getElementById('no').disabled=true;}
-else{send('scanned').then(function(){st.textContent='Connected to the checkout on your computer.';}).catch(function(){st.textContent='Could not reach the checkout. Check your connection.';});}
+else{send('scanned').then(function(){st.textContent='Connected to the checkout on your computer.';}).catch(function(e){st.textContent='Could not reach the relay ('+(e&&e.message)+').';});}
 function finish(ok){
 document.getElementById('ask').hidden=true;document.getElementById('fin').hidden=false;
 document.getElementById('ic').textContent=ok?'\u2713':'\u2715';
 document.getElementById('ft').textContent=ok?'Payment approved':'Payment declined';
 document.getElementById('fm').textContent='Go back to your computer to carry on.';}
 function act(m,ok){var b1=document.getElementById('ok'),b2=document.getElementById('no');b1.disabled=b2.disabled=true;
-send(m).then(function(){finish(ok);}).catch(function(){b1.disabled=b2.disabled=false;st.textContent='Could not send. Try again.';});}
+send(m).then(function(){finish(ok);}).catch(function(e){b1.disabled=b2.disabled=false;st.textContent='Could not send ('+(e&&e.message)+'). Try again.';});}
 document.getElementById('ok').onclick=function(){act('approved',true);};
 document.getElementById('no').onclick=function(){act('declined',false);};
 })();
